@@ -146,6 +146,10 @@ def get_member_model(name: str) -> str | None:
     2. [models] table in TOML config
     3. None → caller falls back to default_model
     """
+    forced_model = _clean(os.environ.get("NAPOLEON_OPENAI_V1_FORCE_MODEL"))
+    if forced_model:
+        return forced_model
+
     content = read_member_md(name)
     if content:
         for line in content.splitlines()[:3]:

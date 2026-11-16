@@ -8,3 +8,6 @@ NAPOLEON_PORT=11050
 #default-preset: luna
 #required: Napoleon default OpenAI-v1 model
 NAPOLEON_OPENAI_V1_DEFAULT_LLM=luna
+
+# Optional gateway alias for every persona, overriding per-persona model choices.
+NAPOLEON_OPENAI_V1_FORCE_MODEL=
