@@ -1,96 +1,90 @@
 # Source of truth: SCRIPTS/githubactions. Generated copies are overwritten.
-name: Napoleon container image
-
+name: Standalone application images
 on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: "Container image tag to publish. Empty uses YYYY.M.D."
+        description: Version tag (empty uses date and run number)
         required: false
-        default: ""
+        default: ''
       push_latest:
-        description: "Also publish the container image as :latest."
-        required: true
+        description: Publish tested images as latest
         type: boolean
         default: true
-
+permissions:
+  contents: read
+  packages: write
 concurrency:
-  group: ${{ startsWith(github.ref, 'refs/tags/20') && format('release-{0}', github.repository) || github.run_id }}
+  group: standalone-image-${{ github.repository }}
   cancel-in-progress: false
-
 jobs:
-  build-and-push:
+  version:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: write
-      packages: write
-    env:
-      IMAGE_NAME: ghcr.io/safrano9999/napoleon-hills-ai-mastermind-classes
-      DOCKER_BUILD_RECORD_UPLOAD: "false"
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Resolve tags
-        id: tags
-        shell: bash
+      - id: version
+        env:
+          REQUESTED_TAG: ${{ inputs.image_tag }}
         run: |
-          set -euo pipefail
-          if [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then
-            version="${GITHUB_REF_NAME}"
-          else
-            version="${{ inputs.image_tag }}"
-            if [ -z "$version" ]; then
-              version="$(date +%Y.%-m.%-d)"
-            fi
-          fi
-          {
-            echo "version=$version"
-            echo "tags<<EOF"
-            echo "${IMAGE_NAME}:${version}"
-            if [ "${{ github.event_name == 'push' || inputs.push_latest }}" = "true" ]; then
-              echo "${IMAGE_NAME}:latest"
-            fi
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-        with:
-          cache-binary: false
-          keep-state: false
-          cleanup: true
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+          tag="${REQUESTED_TAG:-$(date -u +%Y.%m.%d).${GITHUB_RUN_NUMBER}}"
+          [[ "$tag" =~ ^[0-9][A-Za-z0-9._-]*$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      IMAGE: ghcr.io/safrano9999/napoleon-hills-ai-mastermind-classes
+      VERSION: ${{ needs.version.outputs.tag }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ secrets.GHCR_USERNAME }}
-          password: ${{ secrets.GHCR_TOKEN }}
-
-      - name: Build and push image
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build native image on GitHub runner
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Containerfile
-          pull: true
-          no-cache: true
-          push: true
-          tags: ${{ steps.tags.outputs.tags }}
-
-      - name: Verify private GHCR package
-        env:
-          GH_TOKEN: ${{ secrets.GHCR_TOKEN }}
-        shell: bash
+          file: .github/scripts/Containerfile
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          tags: ${{ env.IMAGE }}:${{ env.VERSION }}-${{ matrix.arch }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+      - name: Verify startup, application routes and restart with persistent data
+        run: python3 .github/scripts/smoke-test.py "$IMAGE:$VERSION-$ARCH" napoleon
+      - name: Publish verified architecture
+        run: docker push "$IMAGE:$VERSION-$ARCH"
+  publish:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/safrano9999/napoleon-hills-ai-mastermind-classes
+      VERSION: ${{ needs.version.outputs.tag }}
+      PUSH_LATEST: ${{ inputs.push_latest }}
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish multi-architecture manifest
         run: |
-          set -euo pipefail
-          package_url="https://api.github.com/user/packages/container/napoleon-hills-ai-mastermind-classes"
-          curl -fsSL \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "$package_url" \
-            | jq -e \
-              '.name == "napoleon-hills-ai-mastermind-classes" and .visibility == "private"' \
-              >/dev/null
+          tags=(--tag "$IMAGE:$VERSION")
+          if [[ "$PUSH_LATEST" == true ]]; then tags+=(--tag "$IMAGE:latest"); fi
+          docker buildx imagetools create "${tags[@]}" "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
