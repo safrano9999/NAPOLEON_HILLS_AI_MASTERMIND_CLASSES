@@ -22,3 +22,7 @@ supervisor_loop.pid
 .claude/
 .codex/
 .agents/
+
+/container.conf
+
+/*.container

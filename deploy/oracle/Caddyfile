@@ -1,0 +1,6 @@
+# Included in the existing Oracle Caddy configuration.
+https://:6010 {
+  tls /etc/caddy-certs/internal.crt /etc/caddy-certs/internal.key
+  header X-Robots-Tag "noindex, nofollow"
+  reverse_proxy napoleon:8080
+}
