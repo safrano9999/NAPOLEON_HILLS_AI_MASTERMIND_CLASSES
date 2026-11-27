@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--f24-sans); background: var(--f24-page); color: var(--f24-ink); display: flex; height: 100vh; overflow: hidden; }
+
+#sidebar { width: 260px; min-width: 260px; background: var(--f24-panel); border-right: 1px solid var(--f24-line); display: flex; flex-direction: column; overflow-y: auto; }
+#sidebar-title { padding: 14px 16px; font-size: 12px; color: var(--f24-muted); text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid var(--f24-line); }
+#loop-controls { padding: 12px 16px; border-bottom: 1px solid var(--f24-line); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#start-loop-btn, #stop-loop-btn, #import-btn, #export-btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-family: inherit; }
+#start-loop-btn { background: var(--f24-success); color: #fff; }
+#stop-loop-btn { background: var(--f24-danger); color: #fff; }
+#import-btn, #export-btn { background: var(--f24-line); color: var(--f24-ink); }
+#import-btn:hover, #export-btn:hover { background: var(--f24-outline); }
+#start-loop-btn:disabled, #stop-loop-btn:disabled { opacity: 0.5; cursor: default; }
+#loop-status { font-size: 11px; color: var(--f24-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+.folder-header { padding: 10px 16px 6px; font-size: 11px; color: var(--f24-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; }
+.folder-header.config-section { color: var(--f24-action); border-top: 1px solid var(--f24-line); margin-top: 12px; padding-top: 12px; }
+.folder-label { flex: 1; }
+.new-btn { background: none; border: none; color: var(--f24-muted); font-size: 16px; cursor: pointer; padding: 0 2px; line-height: 1; }
+.new-btn:hover { color: var(--f24-action); }
+
+.file-item { padding: 7px 16px 7px 24px; cursor: pointer; font-size: 12px; color: var(--f24-muted); border-bottom: 1px solid var(--f24-line); transition: background 0.1s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-item:hover { background: var(--f24-wash); color: var(--f24-ink); }
+.file-item.active { background: var(--f24-wash); color: var(--f24-action); border-left: 3px solid var(--f24-action); padding-left: 21px; }
+.file-item.config-file { color: var(--f24-warning); }
+.file-item.config-file:hover { color: var(--f24-warning); }
+.file-item.config-file.active { background: #fff1d6; border-left-color: var(--f24-warning); }
+
+#main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+#tabs { display: flex; border-bottom: 1px solid var(--f24-line); background: var(--f24-panel); }
+.tab { padding: 8px 20px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--f24-muted); cursor: pointer; font-family: inherit; font-size: 13px; }
+.tab:hover { color: var(--f24-ink); }
+.tab.active { color: var(--f24-action); border-bottom-color: var(--f24-action); }
+#editor-view { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+#config-view { flex: 1; overflow-y: auto; display: none; }
+#toolbar { padding: 10px 16px; background: var(--f24-panel); border-bottom: 1px solid var(--f24-line); display: flex; align-items: center; gap: 12px; }
+#filename { font-size: 13px; color: var(--f24-action); flex: 1; }
+#filename.config { color: var(--f24-warning); }
+#status { font-size: 12px; color: var(--f24-muted); }
+#save-btn { padding: 6px 18px; background: var(--f24-action); color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-family: inherit; }
+#save-btn:hover { background: var(--f24-blue); }
+#editor { flex: 1; background: var(--f24-card); color: var(--f24-ink); border: none; outline: none; padding: 20px; font-family: var(--f24-mono); font-size: 14px; line-height: 1.7; resize: none; width: 100%; }
+#empty { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--f24-muted); font-size: 15px; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--f24-panel); }
+::-webkit-scrollbar-thumb { background: var(--f24-line); border-radius: 3px; }
+
+#sidebar-title { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--f24-ink); }
+#empty, .new-btn { color: var(--f24-muted); }
+@media (max-width: 700px) {
+  body { flex-direction: column; height: 100dvh; }
+  #sidebar { width: 100%; min-width: 0; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--f24-line); }
+  #main { min-height: 0; }
+}

@@ -1,42 +1,42 @@
 <style>
   .cfg { padding: 24px; max-width: 900px; }
-  .cfg h2 { color: #7eb8f7; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 16px 0; }
-  .cfg-section { margin-bottom: 32px; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px; padding: 20px; }
+  .cfg h2 { color: var(--f24-action); font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 16px 0; }
+  .cfg-section { margin-bottom: 32px; background: var(--f24-panel); border: 1px solid var(--f24-line); border-radius: 6px; padding: 20px; }
   .cfg-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .cfg-row label { width: 180px; color: #999; font-size: 12px; flex-shrink: 0; }
-  .cfg-row input, .cfg-row select { background: #111; border: 1px solid #333; color: #e0e0e0; padding: 6px 10px; border-radius: 4px; font-family: inherit; font-size: 13px; flex: 1; max-width: 350px; }
+  .cfg-row label { width: 180px; color: var(--f24-muted); font-size: 12px; flex-shrink: 0; }
+  .cfg-row input, .cfg-row select { background: var(--f24-card); border: 1px solid var(--f24-line); color: var(--f24-ink); padding: 6px 10px; border-radius: 4px; font-family: inherit; font-size: 13px; flex: 1; max-width: 350px; }
   .cfg-row select { max-width: 366px; }
-  .cfg-row input:focus, .cfg-row select:focus { border-color: #7eb8f7; outline: none; }
+  .cfg-row input:focus, .cfg-row select:focus { border-color: var(--f24-action); outline: none; }
   .cfg-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
   .btn { padding: 7px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-family: inherit; }
-  .btn-primary { background: #2a5298; color: #fff; }
-  .btn-primary:hover { background: #3a6bc8; }
-  .btn-secondary { background: #333; color: #ccc; }
-  .btn-secondary:hover { background: #444; }
+  .btn-primary { background: var(--f24-action); color: #fff; }
+  .btn-primary:hover { background: var(--f24-blue); }
+  .btn-secondary { background: var(--f24-line); color: var(--f24-ink); }
+  .btn-secondary:hover { background: var(--f24-outline); }
   .btn-small { padding: 4px 12px; font-size: 11px; }
   .status-msg { font-size: 12px; margin-left: 8px; }
-  .status-ok { color: #5cb85c; }
-  .status-err { color: #d9534f; }
-  .status-info { color: #7eb8f7; }
+  .status-ok { color: var(--f24-success); }
+  .status-err { color: var(--f24-danger); }
+  .status-info { color: var(--f24-action); }
 
   .check-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .check-dot { width: 10px; height: 10px; border-radius: 50%; background: #444; flex-shrink: 0; }
-  .check-dot.ok { background: #5cb85c; }
-  .check-dot.err { background: #d9534f; }
-  .check-label { font-size: 12px; color: #999; }
+  .check-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--f24-outline); flex-shrink: 0; }
+  .check-dot.ok { background: var(--f24-success); }
+  .check-dot.err { background: var(--f24-danger); }
+  .check-label { font-size: 12px; color: var(--f24-muted); }
 
-  .persona-card { background: #111; border: 1px solid #2a2a2a; border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+  .persona-card { background: var(--f24-card); border: 1px solid var(--f24-line); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
   .persona-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; cursor: pointer; }
-  .persona-name { color: #e0e0e0; font-size: 14px; font-weight: bold; flex: 1; }
-  .persona-model { font-size: 11px; color: #666; }
-  .persona-toggle { color: #555; font-size: 16px; }
+  .persona-name { color: var(--f24-ink); font-size: 14px; font-weight: bold; flex: 1; }
+  .persona-model { font-size: 11px; color: var(--f24-muted); }
+  .persona-toggle { color: var(--f24-muted); font-size: 16px; }
   .persona-body { display: none; margin-top: 12px; }
   .persona-body.open { display: block; }
-  .persona-editor { width: 100%; min-height: 250px; background: #0d0d0d; border: 1px solid #333; color: #e0e0e0; padding: 12px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; resize: vertical; border-radius: 4px; }
-  .persona-editor:focus { border-color: #7eb8f7; outline: none; }
+  .persona-editor { width: 100%; min-height: 250px; background: var(--f24-paper); border: 1px solid var(--f24-line); color: var(--f24-ink); padding: 12px; font-family: var(--f24-mono); font-size: 13px; line-height: 1.6; resize: vertical; border-radius: 4px; }
+  .persona-editor:focus { border-color: var(--f24-action); outline: none; }
 
-  .prompt-editor { width: 100%; min-height: 200px; background: #0d0d0d; border: 1px solid #333; color: #e0e0e0; padding: 12px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; resize: vertical; border-radius: 4px; margin-top: 10px; }
-  .prompt-editor:focus { border-color: #7eb8f7; outline: none; }
+  .prompt-editor { width: 100%; min-height: 200px; background: var(--f24-paper); border: 1px solid var(--f24-line); color: var(--f24-ink); padding: 12px; font-family: var(--f24-mono); font-size: 13px; line-height: 1.6; resize: vertical; border-radius: 4px; margin-top: 10px; }
+  .prompt-editor:focus { border-color: var(--f24-action); outline: none; }
 </style>
 
 <div class="cfg">

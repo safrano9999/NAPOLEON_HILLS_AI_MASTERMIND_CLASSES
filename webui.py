@@ -46,60 +46,14 @@ HTML = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Napoleon Mastermind</title>
-<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Courier New', monospace; background: #0d0d0d; color: #e0e0e0; display: flex; height: 100vh; overflow: hidden; }
-
-  #sidebar { width: 260px; min-width: 260px; background: #1a1a1a; border-right: 1px solid #333; display: flex; flex-direction: column; overflow-y: auto; }
-  #sidebar-title { padding: 14px 16px; font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #333; }
-  #loop-controls { padding: 12px 16px; border-bottom: 1px solid #333; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  #start-loop-btn, #stop-loop-btn, #import-btn, #export-btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-family: inherit; }
-  #start-loop-btn { background: #3f6b3f; color: #fff; }
-  #stop-loop-btn { background: #7a3535; color: #fff; }
-  #import-btn, #export-btn { background: #333; color: #ddd; }
-  #import-btn:hover, #export-btn:hover { background: #444; }
-  #start-loop-btn:disabled, #stop-loop-btn:disabled { opacity: 0.5; cursor: default; }
-  #loop-status { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1px; }
-
-  .folder-header { padding: 10px 16px 6px; font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; }
-  .folder-header.config-section { color: #7eb8f7; border-top: 1px solid #333; margin-top: 12px; padding-top: 12px; }
-  .folder-label { flex: 1; }
-  .new-btn { background: none; border: none; color: #444; font-size: 16px; cursor: pointer; padding: 0 2px; line-height: 1; }
-  .new-btn:hover { color: #7eb8f7; }
-
-  .file-item { padding: 7px 16px 7px 24px; cursor: pointer; font-size: 12px; color: #999; border-bottom: 1px solid #1e1e1e; transition: background 0.1s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .file-item:hover { background: #222; color: #ddd; }
-  .file-item.active { background: #1e2a3a; color: #7eb8f7; border-left: 3px solid #7eb8f7; padding-left: 21px; }
-  .file-item.config-file { color: #f7b87e; }
-  .file-item.config-file:hover { color: #ffd699; }
-  .file-item.config-file.active { background: #2a2a1e; border-left-color: #f7b87e; }
-
-  #main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  #tabs { display: flex; border-bottom: 1px solid #333; background: #161616; }
-  .tab { padding: 8px 20px; background: none; border: none; border-bottom: 2px solid transparent; color: #888; cursor: pointer; font-family: inherit; font-size: 13px; }
-  .tab:hover { color: #ddd; }
-  .tab.active { color: #7eb8f7; border-bottom-color: #7eb8f7; }
-  #editor-view { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  #config-view { flex: 1; overflow-y: auto; display: none; }
-  #toolbar { padding: 10px 16px; background: #161616; border-bottom: 1px solid #333; display: flex; align-items: center; gap: 12px; }
-  #filename { font-size: 13px; color: #7eb8f7; flex: 1; }
-  #filename.config { color: #f7b87e; }
-  #status { font-size: 12px; color: #666; }
-  #save-btn { padding: 6px 18px; background: #2a5298; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-family: inherit; }
-  #save-btn:hover { background: #3a6bc8; }
-  #editor { flex: 1; background: #111; color: #e8e8e8; border: none; outline: none; padding: 20px; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.7; resize: none; width: 100%; }
-  #empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #333; font-size: 15px; }
-
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #1a1a1a; }
-  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-</style>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=f24-1">
+<link rel="stylesheet" href="/static/f24.css">
+<link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
 
 <div id="sidebar">
-  <div id="sidebar-title">Napoleon Mastermind</div>
+  <div id="sidebar-title"><img class="app-mark" src="/static/favicon.svg" alt="">Napoleon Mastermind</div>
   <div id="loop-controls">
     <button id="start-loop-btn" onclick="startLoop()">Start</button>
     <button id="stop-loop-btn" onclick="stopLoop()">Stop</button>
